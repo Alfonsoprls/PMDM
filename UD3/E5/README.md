@@ -12,29 +12,52 @@ Paquete `es.prometeo.pmdm.ud3.e5`. Logcat: `tag:E5`. Al abrir, se carga la image
 | Nivel 2 (3) | `SeekBar` de brillo (−100…100) y contraste (0,5…2,0) que actualizan la imagen con una sola `ColorMatrix`. Botón «Rotar 90°» con `Matrix.postRotate(90f)` | ✅ |
 | Reto (2) | Barra de calidad 5–100 y botón Comparar que muestra KB y ms de JPEG, PNG y WebP. Botón Guardar que, en Android 10+, guarda la imagen editada en la galería (`Pictures/UD3`) con `MediaStore` | ✅ |
 
-## Captura
+## Capturas del emulador
 
-![Captura de E5](captura.png)
+| Nivel 1 · selector del sistema | Nivel 1 · foto 4000×3000 cargada con inSampleSize=4 | Nivel 1 · escala de grises |
+|---|---|---|
+| ![Selector](captura_selector.png) | ![Captura de E5](captura.png) | ![Gris](captura_gris.png) |
+
+| Nivel 2 · brillo, contraste y rotada | Reto · comparativa a calidad 75 | Reto · guardada en Pictures/UD3 |
+|---|---|---|
+| ![Ajustes](captura_ajustes.png) | ![Comparar](captura_comparar.png) | ![Guardado](captura_guardado.png) |
+
+## Capturas del código
+
+### Nivel 1 · Selector de fotos y carga reducida
+![Código nivel 1](codigo_nivel1.png)
+
+### Nivel 2 · Gris, brillo, contraste y rotar 90°
+![Código nivel 2](codigo_nivel2.png)
+
+### Reto · Comparar formatos y guardar con MediaStore
+![Código reto](codigo_reto.png)
 
 ## Carga reducida (Logcat)
 
 ```
-Original 3000x2000 › inSampleSize=4 › cargada 750x500 (1464 KB en memoria)
+Original 3000x2000 › inSampleSize=4 › cargada 750x500 (1464 KB en memoria)     ← imagen de ejemplo al abrir
+Foto elegida: content://media/picker/0/com.android.providers.media.photopicker/media/37
+Original 4000x3000 › inSampleSize=4 › cargada 1000x750 (2929 KB en memoria)    ← foto elegida en el selector
 ```
 
 Con `inSampleSize=2` quedaría 1500×1000, que pasa de 1080. Por eso se duplica hasta 4. Cargada entera, la foto ocuparía 3000 × 2000 × 4 B = 24 MB en memoria; reducida ocupa unos 1,4 MB.
 
 ## Tabla de tamaños
 
-Medidos con el botón Comparar sobre la imagen ya editada (ver también Logcat `tag:E5`):
+Medidos en el emulador (Pixel 6, API 37) con el botón Comparar sobre una foto de 4000×3000 cargada a 1000×750, sin filtros (Logcat `tag:E5`):
 
 | Formato | Calidad 25 | Calidad 75 | Calidad 100 | Tiempo (calidad 75) |
 |---|---|---|---|---|
-| JPEG | … KB | … KB | … KB | … ms |
-| PNG | … KB | … KB | … KB | … ms |
-| WebP (lossy) | … KB | … KB | … KB | … ms |
+| JPEG | 8 KB | 19 KB | 275 KB | 4 ms |
+| PNG | 497 KB | 497 KB | 497 KB | 191 ms |
+| WebP (lossy) | 5 KB | 7 KB | 97 KB | 43 ms |
 
-> PENDIENTE: rellenar con mis medidas del emulador. PNG debe dar el mismo tamaño con cualquier calidad, porque no tiene pérdida e ignora ese parámetro.
+- **PNG** da siempre 497 KB: es sin pérdida e ignora la calidad. Además es el más lento (≈190 ms).
+- **WebP** es el que menos ocupa a cualquier calidad (a 75, unas 2,7 veces menos que JPEG), pero tarda unas 10 veces más en comprimir.
+- **JPEG** es el más rápido (4–21 ms). De 75 a 100 su tamaño se multiplica por 14 sin que la diferencia se note a simple vista.
+
+La foto guardada con Guardar (JPEG a calidad 100) aparece en `/sdcard/Pictures/UD3/UD3_20261218_120547.jpg` (282 549 B).
 
 ## ¿Qué formato para una galería y cuál para un icono con transparencia?
 

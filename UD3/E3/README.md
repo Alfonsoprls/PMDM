@@ -12,24 +12,70 @@ Proyecto de partida: P3_Video (Media3 1.5.1). Paquete `es.prometeo.pmdm.ud3.e3`.
 | Nivel 2 (3) | Lista con el vídeo local y el de red (`setMediaItems`), botones Anterior/Siguiente (`seekToPreviousMediaItem()` / `seekToNextMediaItem()`) y un texto con el título y el estado en español: «Cargando…», «Listo», «Terminado» | ✅ |
 | Reto (2) | Subtítulos `subtitulos.vtt` en el vídeo local (`SubtitleConfiguration`, `TEXT_VTT`, idioma `es`, activos por defecto); mensaje de error comprensible según `error.errorCode` con botón Reintentar (`prepare()`); al girar se sigue en el mismo vídeo y en el mismo punto | ✅ |
 
-## Captura
+## Capturas del emulador
 
-![Captura de E3](captura.png)
+| Nivel 1 · vídeo local con subtítulos | Nivel 2 · vídeo de red «Terminado» | Reto · error sin red y Reintentar | Reto · girada, mismo vídeo y punto |
+|---|---|---|---|
+| ![Captura de E3](captura.png) | ![Terminado](captura_terminado.png) | ![Error](captura_error.png) | ![Girada](captura_girada.png) |
+
+## Capturas del código
+
+### Nivel 1 · PlayerView con el vídeo local
+![Código nivel 1](codigo_nivel1.png)
+
+### Nivel 2 · Estado en español y Anterior/Siguiente
+![Código nivel 2](codigo_nivel2.png)
+
+### Reto · Reintentar, error comprensible y posición al girar
+![Código reto](codigo_reto.png)
 
 ## Secuencia de estados vista en Logcat
 
 Al abrir la app, el vídeo local se reproduce entero y pasa solo al de red, que también termina:
 
 ```
-PENDIENTE: pegar aquí mi Logcat (tag:E3) desde que se abre la app hasta Terminado
+D E3 : Vídeo actual › Vídeo local · res/raw (MP4 H.264 + AAC) con subtítulos
+D E3 : Estado › BUFFERING (Cargando…)
+D E3 : Reproductor creado (vídeo 0, 0 ms)
+D E3 : Estado › READY (Listo)
+D E3 : ¿Reproduciendo? true
+D E3 : Vídeo actual › Vídeo en red · Big Buck Bunny por HTTPS
+D E3 : Estado › BUFFERING (Cargando…)
+D E3 : ¿Reproduciendo? false
+D E3 : Estado › READY (Listo)
+D E3 : ¿Reproduciendo? true
+D E3 : Estado › ENDED (Terminado)
+D E3 : ¿Reproduciendo? false
 ```
+
+(Para no esperar los 10 minutos de Big Buck Bunny, arrastré la barra del `PlayerView` casi hasta el final.)
 
 El reproductor empieza en **IDLE** y `prepare()` lo pasa a **BUFFERING**, porque está cargando datos. Cuando tiene suficiente pasa a **READY** y, como `playWhenReady` es verdadero, empieza a sonar. Al acabar el último vídeo pasa a **ENDED**.
 
 Con modo avión y el vídeo de red:
 
 ```
-PENDIENTE: pegar aquí mi Logcat (tag:E3) en modo avión y después de Reintentar
+D E3 : Vídeo actual › Vídeo en red · Big Buck Bunny por HTTPS
+D E3 : Estado › BUFFERING (Cargando…)
+D E3 : ¿Reproduciendo? false
+E E3 : Error de reproducción: ERROR_CODE_IO_NETWORK_CONNECTION_FAILED
+D E3 : Estado › IDLE (Sin preparar)
+D E3 : Reintentar › prepare()          ← tras quitar el modo avión
+D E3 : Estado › BUFFERING (Cargando…)
+D E3 : Estado › READY (Listo)
+D E3 : ¿Reproduciendo? true
+```
+
+Al girar la pantalla:
+
+```
+D E3 : Reproductor liberado (vídeo 1, 6489 ms)
+D E3 : Recupero tras girar: vídeo 1 en 6489 ms
+D E3 : Vídeo actual › Vídeo en red · Big Buck Bunny por HTTPS
+D E3 : Estado › BUFFERING (Cargando…)
+D E3 : Reproductor creado (vídeo 1, 6489 ms)
+D E3 : Estado › READY (Listo)
+D E3 : ¿Reproduciendo? true
 ```
 
 Tras un error, el reproductor vuelve a **IDLE**. El botón Reintentar llama otra vez a `prepare()`.

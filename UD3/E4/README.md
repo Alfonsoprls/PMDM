@@ -14,16 +14,47 @@ Antes de probar en el emulador: **Extended controls › Microphone › «Virtual
 | Nivel 2 (3) | Graba en `nota_AAAAMMDD_HHMMSS.m4a` con `MPEG_4` + `AAC`. El mismo botón pasa a «Parar». Al parar muestra nombre y tamaño en KB. El botón «Escuchar la última nota» la reproduce con `MediaPlayer` | ✅ |
 | Reto (2) | Cronómetro `0:07` y `ProgressBar` con `getMaxAmplitude()` (0–32767) cada 100 ms. Si dura menos de 1 s (o `stop()` lanza `RuntimeException`), se borra el archivo y avisa «Grabación demasiado corta». En `onStop()` la grabación se para sola | ✅ |
 
-## Captura
+## Capturas del emulador
 
-![Captura de E4](captura.png)
+| Nivel 1 · denegado sin cerrarse | Nivel 1 · explicación al volver a pulsar | Reto · grabando con cronómetro | Nivel 2 · nota guardada (KB) | Reto · grabación corta descartada |
+|---|---|---|---|---|
+| ![Denegado](captura_denegado.png) | ![Explicación](captura_explicacion.png) | ![Grabando](captura_grabando.png) | ![Captura de E4](captura.png) | ![Corta](captura_corta.png) |
+
+> El medidor de nivel aparece vacío en las capturas porque el PC del aula no tiene micrófono: el emulador graba silencio y `getMaxAmplitude()` devuelve 0. Con micrófono, la barra se mueve cada 100 ms.
+
+## Capturas del código
+
+### Nivel 1 · Permiso RECORD_AUDIO al pulsar Grabar
+![Código nivel 1](codigo_nivel1.png)
+
+### Nivel 2 · Grabar en .m4a (MPEG_4 + AAC) y escuchar
+![Código nivel 2](codigo_nivel2.png)
+
+### Reto · Cronómetro, medidor, grabaciones cortas y onStop
+![Código reto](codigo_reto.png)
 
 ## Ruta del archivo vista en el Device Explorer
 
 En Android Studio: **View › Tool Windows › Device Explorer**:
 
 ```
-PENDIENTE: ruta real de mi nota, copiada del Device Explorer
+/storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120253.m4a   (14 163 B)
+/storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120311.m4a   (6 940 B)
+```
+
+Logcat de la prueba completa (denegar, conceder, grabar, escuchar, grabación corta y salir mientras graba):
+
+```
+D E4 : Permiso de micrófono concedido: false
+D E4 : Permiso de micrófono concedido: true
+D E4 : Grabando en /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120253.m4a
+D E4 : Guardada /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120253.m4a (13 KB, 7272 ms)
+D E4 : Escuchando nota_20261218_120253.m4a
+D E4 : Grabando en /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120307.m4a
+D E4 : Grabación de 280 ms descartada
+D E4 : Grabando en /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120311.m4a
+D E4 : onStop › paro la grabación
+D E4 : Guardada /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/Music/nota_20261218_120311.m4a (6 KB, 2509 ms)
 ```
 
 (`/sdcard` es un enlace a `/storage/emulated/0`). Es la carpeta que devuelve `getExternalFilesDir(Environment.DIRECTORY_MUSIC)`. No necesita permiso de almacenamiento y se borra al desinstalar la app. Logcat también imprime la ruta completa al empezar y al guardar.
