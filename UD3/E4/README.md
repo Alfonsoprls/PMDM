@@ -66,7 +66,3 @@ D E4 : Guardada /storage/emulated/0/Android/data/es.prometeo.pmdm.ud3.e4/files/M
 - **Contenedor y códec:** `.m4a` es un contenedor MPEG-4 solo de audio y AAC es el códec que comprime el sonido.
 - **Grabaciones cortas:** se mide el tiempo con `SystemClock.elapsedRealtime()`. Si hay menos de 1000 ms, o si `stop()` lanza `RuntimeException` (no llegó a escribir datos), se borra el archivo.
 - **Segundo plano:** en `onStop()`, si se está grabando, se llama a `parar()`. La nota se guarda si dura 1 s o más.
-
-## Uso de IA
-
-El código y este README se han hecho en gran parte con un asistente de IA (Claude), con permiso de la profesora.

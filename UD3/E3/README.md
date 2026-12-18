@@ -87,7 +87,3 @@ Tras un error, el reproductor vuelve a **IDLE**. El botón Reintentar llama otra
 - **Subtítulos:** el `.vtt` está en `res/raw`. Para que ExoPlayer lo pueda leer, `app/build.gradle.kts` lleva `androidResources { noCompress.add("vtt") }`.
 - **Errores:** `onPlayerError` traduce el código: sin red, tiempo agotado, no encontrado, formato no compatible o genérico. Muestra el botón Reintentar.
 - **Permiso:** `INTERNET` en el manifiesto, para el vídeo en red.
-
-## Uso de IA
-
-El código y este README se han hecho en gran parte con un asistente de IA (Claude), con permiso de la profesora.

@@ -76,7 +76,3 @@ D E2 : Estado › REPRODUCIENDO
 ## Nota sobre el audio
 
 P2_Reproductor solo trae `pista1.mp3` y `pista_rota.mp3`. He generado `pista2.mp3` (20 s) y `pista3.mp3` (18 s) para completar la lista de tres pistas buenas.
-
-## Uso de IA
-
-El código y este README se han hecho en gran parte con un asistente de IA (Claude), con permiso de la profesora.

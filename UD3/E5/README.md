@@ -71,7 +71,3 @@ La foto guardada con Guardar (JPEG a calidad 100) aparece en `/sdcard/Pictures/U
 - **Comparar:** `compress()` en un `ByteArrayOutputStream`, midiendo con `System.nanoTime()`. WebP usa `WEBP_LOSSY` en Android 11+ y `WEBP` en versiones anteriores.
 - **Guardar:** `insert` en `MediaStore.Images` con `RELATIVE_PATH = Pictures/UD3` e `IS_PENDING = 1`, se escribe el JPEG y se pone `IS_PENDING = 0` para que aparezca en la galería. No necesita permisos en Android 10+.
 - **Girar la pantalla:** se guardan la URI de la foto y las rotaciones. Las barras y el interruptor conservan su valor solos.
-
-## Uso de IA
-
-El código y este README se han hecho en gran parte con un asistente de IA (Claude), con permiso de la profesora.

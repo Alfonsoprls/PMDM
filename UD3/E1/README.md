@@ -70,7 +70,3 @@ Los tres efectos se lanzan seguidos y cada uno ocupa un *stream* distinto (1, 2 
 ## Nota sobre el audio
 
 El enunciado pide `pista2.mp3`, pero P1_Sonidos solo trae `pista1.mp3`. He generado una `pista2.mp3` propia (arpegio de 20 s, MP3 44,1 kHz) en `res/raw`.
-
-## Uso de IA
-
-El código y este README se han hecho en gran parte con un asistente de IA (Claude), con permiso de la profesora.
